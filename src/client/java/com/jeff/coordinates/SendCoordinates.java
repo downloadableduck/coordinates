@@ -1,7 +1,7 @@
 package com.jeff.coordinates;
 
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 
 public class SendCoordinates implements ClientModInitializer {
@@ -9,7 +9,7 @@ public class SendCoordinates implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
-            dispatcher.register(ClientCommandManager.literal("sendcoordinates")
+            dispatcher.register(ClientCommands.literal("sendcoordinates")
                     .executes(context -> {
                         var client = context.getSource().getClient();
                         var player = client.player;
